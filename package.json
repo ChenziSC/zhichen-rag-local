@@ -25,7 +25,7 @@
   "main": "./lib/index.js",
   "types": "./lib/types/index.d.ts",
   "bin": {
-    "zhichen-rag-local": "./lib/cli/bin.js"
+    "zhichen-rag-local": "lib/cli/bin.js"
   },
   "exports": {
     ".": {
