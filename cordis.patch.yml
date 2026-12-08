@@ -1,0 +1,10 @@
+# Local immutable RAG knowledge bundle for DeepSeek Harness.
+# `knowledge-local` starts disabled until you configure `indexDir` (and optional
+# `modelCacheDir`) in your profile's `cordis.patch.yml` or DSH Plugins settings.
+# Once enabled, `tool-knowledge` automatically registers `knowledge_search`.
+- insert:
+    - id: knowledge-local
+      name: zhichen-rag-local/dsh/provider
+      disabled: true
+    - id: tool-knowledge
+      name: zhichen-rag-local/dsh/tool

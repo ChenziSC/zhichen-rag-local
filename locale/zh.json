@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "本地 RAG 知识库",
+    "description": "基于本地不可变 SQLite FTS5 BM25、BGE-M3 Dense、USearch HNSW、Hybrid 与可选重排的知识检索插件，提供 knowledge_search 工具。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

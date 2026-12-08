@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Zhichen DSH Plugins",
+    "zh": "Zhichen DSH 插件源"
+  },
+  "description": {
+    "en": "Third-party DeepSeek Harness plugins published on npm.",
+    "zh": "发布于 npm 的第三方 DeepSeek Harness 插件索引。"
+  },
+  "metadata": {
+    "categories": {
+      "knowledge": {
+        "title": {
+          "en": "Knowledge & RAG",
+          "zh": "知识库与 RAG"
+        }
+      }
+    },
+    "labels": {
+      "local-first": {
+        "title": {
+          "en": "Local-first",
+          "zh": "本地优先"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "zhichen-rag-local",
+      "title": {
+        "en": "Local RAG Knowledge",
+        "zh": "本地 RAG 知识库"
+      },
+      "description": {
+        "en": "Local SQLite FTS5 BM25, BGE-M3 Dense, USearch HNSW, Hybrid, and reranked retrieval with knowledge_search.",
+        "zh": "基于本地 SQLite FTS5 BM25、BGE-M3 Dense、USearch HNSW、Hybrid 与重排的本地知识库检索插件。"
+      },
+      "author": "ChenziSC",
+      "homepage": "https://github.com/ChenziSC/zhichen-rag-local",
+      "repository": {
+        "url": "https://github.com/ChenziSC/zhichen-rag-local"
+      },
+      "metadata": {
+        "category": "knowledge",
+        "labels": [
+          "local-first"
+        ],
+        "keywords": [
+          "rag",
+          "bm25",
+          "dense",
+          "hnsw",
+          "knowledge"
+        ]
+      },
+      "dist-tags": {
+        "latest": "0.1.0"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796716857,
+          "engines": {
+            "dsh": ">=0.2.0 <0.3.0"
+          },
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Local RAG Knowledge",
+    "description": "Immutable local SQLite FTS5 BM25, BGE-M3 Dense, USearch HNSW, Hybrid, and cross-encoder reranked retrieval with knowledge_search.",
+    "detail": "docs/DETAIL.md"
+  }
+}

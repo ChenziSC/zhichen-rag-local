@@ -1,0 +1,142 @@
+{
+  "name": "zhichen-rag-local",
+  "version": "0.1.0",
+  "description": "Local immutable RAG engine (SQLite FTS5 BM25, BGE-M3 Dense, USearch HNSW, Hybrid, Reranker) with an isolated DeepSeek Harness (DSH) adapter bundle.",
+  "license": "MIT",
+  "type": "module",
+  "icon": "./icon.svg",
+  "keywords": [
+    "rag",
+    "bm25",
+    "sqlite-fts5",
+    "bge-m3",
+    "usearch",
+    "hnsw",
+    "hybrid-search",
+    "deepseek-harness",
+    "dsh-plugin",
+    "mcp",
+    "mcp-server"
+  ],
+  "engines": {
+    "node": ">=22.20.0",
+    "dsh": ">=0.2.0 <0.3.0"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/types/index.d.ts",
+  "bin": {
+    "zhichen-rag-local": "./lib/cli/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./bin": {
+      "types": "./lib/types/cli/bin.d.ts",
+      "default": "./lib/cli/bin.js"
+    },
+    "./mcp": {
+      "types": "./lib/types/adapters/mcp/index.d.ts",
+      "default": "./lib/adapters/mcp/index.js"
+    },
+    "./dsh": {
+      "types": "./lib/types/adapters/dsh/index.d.ts",
+      "default": "./lib/adapters/dsh/index.js"
+    },
+    "./dsh/knowledge": {
+      "types": "./lib/types/adapters/dsh/knowledge.d.ts",
+      "default": "./lib/adapters/dsh/knowledge.js"
+    },
+    "./dsh/provider": {
+      "types": "./lib/types/adapters/dsh/provider.d.ts",
+      "default": "./lib/adapters/dsh/provider.js"
+    },
+    "./dsh/tool": {
+      "types": "./lib/types/adapters/dsh/tool.d.ts",
+      "default": "./lib/adapters/dsh/tool.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.js.map",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs/*.md",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf lib",
+    "build:runtime": "tsdown",
+    "build:types": "tsc -p tsconfig.json --emitDeclarationOnly",
+    "build": "pnpm run clean && pnpm run build:runtime && pnpm run build:types",
+    "prepare": "pnpm run build:runtime",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run build && pnpm run typecheck && pnpm run test"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "usearch": "2.26.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.1.0 <5.0.0",
+    "@deepseek-ai/schemastery": ">=3.18.0 <4.0.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.0 <0.3.0",
+    "@deepseek-ai/dsh-system-prompt": ">=0.2.0 <0.3.0",
+    "@deepseek-ai/dsh-agent": ">=0.2.0 <0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-system-prompt": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-agent": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0-alpha.3",
+    "@deepseek-ai/dsh-agent": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-system-prompt": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.3",
+    "@types/node": "^22.20.1",
+    "tsdown": "^0.22.2",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11"
+  },
+  "author": "ChenziSC",
+  "homepage": "https://github.com/ChenziSC/zhichen-rag-local#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChenziSC/zhichen-rag-local.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ChenziSC/zhichen-rag-local/issues"
+  }
+}
